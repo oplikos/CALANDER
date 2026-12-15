@@ -17,7 +17,7 @@ Keep all three HTML files in the same folder. Open `calendar_setup_index.html` i
 1. Extract the ZIP file to a local folder.
 2. Open `calendar_setup_index.html`.
 3. Enter the calendar year, such as `2027`, `2028`, or `2029`.
-4. Select holiday countries, work/pay schedules, birthdays, custom dates, and a theme.
+4. Select holiday countries, work/pay schedules, birthdays, custom dates, a theme, and the back-photo rotation option.
 5. Select **Open Portrait Calendar** or **Open Landscape Calendar**.
 6. Add monthly photos and captions.
 7. Select **Print calendar** when ready.
@@ -44,7 +44,7 @@ When the January calendar sheet is flipped upward, the February photo is visible
 
 ### Back-photo rotation
 
-Use **Back photos: 180° ON/OFF** in the calendar toolbar:
+Choose the initial setting in **6. Back photo rotation** on the setup page, or use **Back photos: 180° ON/OFF** in the calendar toolbar:
 
 - **ON**: all photo backs are printed rotated 180 degrees. This is the normal setting for the top-bound flip design.
 - **OFF**: all photo backs are printed upright. Use this only if your printer workflow or personal layout preference requires it.

@@ -78,7 +78,8 @@ const savedPhotoState=readPhotoState();
 const photoData=Array(12).fill(null); // Jan through Dec; image bytes stay only in this open browser session.
 const photoNames=Array.from({length:12},(_,i)=>savedPhotoState.photoNames?.[i]||'');
 const captions=Array.from({length:12},(_,i)=>savedPhotoState.captions?.[i]||defaultCaption(i));
-let rotateBackPhotos=savedPhotoState.rotateBackPhotos!==false;
+const configuredRotation=typeof USER_CONFIG?.backRotation==='boolean'?USER_CONFIG.backRotation:null;
+let rotateBackPhotos=configuredRotation===null?savedPhotoState.rotateBackPhotos!==false:configuredRotation;
 function savePhotoState(){try{localStorage.setItem(PHOTO_STATE_KEY,JSON.stringify({photoNames,captions,rotateBackPhotos}))}catch(e){console.warn('Could not save photo names/captions locally.',e)}}
 function updateRotationButton(){const b=document.getElementById('rotationToggle');if(b)b.textContent='Back photos: 180° '+(rotateBackPhotos?'ON':'OFF')}
 function toggleBackRotation(){rotateBackPhotos=!rotateBackPhotos;savePhotoState();updateRotationButton();buildPrint()}
