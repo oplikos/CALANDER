@@ -38,9 +38,18 @@ This is a top-bound flip calendar. It uses 13 physical A4 sheets / 26 printed si
 | 12 | November calendar | December photo, rotated 180° |
 | 13 | December calendar | Blank |
 
-When the January calendar sheet is flipped upward, the February photo is visible above the February calendar. The back-side photos are intentionally rotated 180° for this top-bound design.
+When the January calendar sheet is flipped upward, the February photo is visible above the February calendar. Use the **Back photos: 180° ON/OFF** button in the calendar toolbar to control whether back-side photos are rotated. The default is **ON** for this top-bound design, and the choice saves locally for the selected calendar year.
 
 ## Adding Photos and Captions
+
+### Back-photo rotation
+
+Use **Back photos: 180° ON/OFF** in the calendar toolbar:
+
+- **ON**: all photo backs are printed rotated 180 degrees. This is the normal setting for the top-bound flip design.
+- **OFF**: all photo backs are printed upright. Use this only if your printer workflow or personal layout preference requires it.
+
+The button updates every photo back at once and saves the setting locally for the selected year. Print one test sheet after changing this setting.
 
 ### Add one photo
 
