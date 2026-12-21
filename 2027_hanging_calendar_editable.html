@@ -20,6 +20,104 @@
   @media(max-width:900px){#screen-book{width:var(--a4w);}.screen-spread{grid-template-columns:1fr}.screen-label{grid-column:auto}.page{max-width:calc(100vw - 30px);height:auto;aspect-ratio:210/297}.calendar-page{min-height:0}.calendar td{height:calc((100vw - 60px)/7 * 1.04)}}
   @page{size:A4 portrait;margin:0}
   @media print{body{background:#fff}#toolbar,#screen-book{display:none!important}.print-only{display:block!important}.print-side{break-after:page;page-break-after:always}.print-side:last-child{break-after:auto;page-break-after:auto}.photo-page,.calendar-page{width:210mm;height:297mm;max-width:none;margin:0;box-shadow:none}.calendar td{height:30.5mm}.print-back .photo-page{padding:12mm}.photo-drop{border:0}.photo-label{display:none}.print-cover-blank{background:#fff}}
+  @media print {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide all controls and instructions */
+  #toolbar,
+  #screen-book,
+  .screen-label,
+  .warning,
+  .small {
+    display: none !important;
+  }
+
+  /* Print only the actual calendar pages */
+  #print-book,
+  .print-only {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  .print-side {
+    width: var(--a4w) !important;
+    height: var(--a4h) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    position: relative;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-side:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  /* Photo pages: image only */
+  .photo-page,
+  .photo-drop {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+  }
+
+  .photo-drop img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  .photo-label,
+  .photo-caption {
+    display: none !important;
+  }
+
+  /* Calendar pages: keep dates and events, remove extra writing */
+  .calendar-page {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+  }
+
+  .month-footer,
+  .legend,
+  .note,
+  .screen-label {
+    display: none !important;
+  }
+
+  /* Preserve duplex photo rotation */
+  .print-back .rotate-back {
+    width: var(--a4w) !important;
+    height: var(--a4h) !important;
+    transform-origin: center center;
+  }
+
+  .print-cover-blank {
+    background: #fff !important;
+  }
+}
 </style>
 </head>
 <body>
