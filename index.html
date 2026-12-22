@@ -2,331 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hanging Calendar — Landscape Editable</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hanging Calendar Setup</title>
 <style>
-  :root { --a4w: 297mm; --a4h: 210mm; --ink:#17202a; --muted:#566573; --line:#cfd6dc; --red:#b42318; --blue:#145da0; --green:#137333; --purple:#7047a8; --paper:#fff; --toolbar:#102a43; --toolbar2:#243b53; --weekend:#9b2226; --accent:#f6c85f; --screen:#e8edf1; --photo1:#eff5f8; --photo2:#d9e2ec; --photo-border:#829ab1; --intl:#b26a00; --birthday:#d1498b; --custom:#566573; }
-  *{box-sizing:border-box} body{margin:0;background:var(--screen);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-  #toolbar{position:sticky;top:0;z-index:10;background:var(--toolbar);color:#fff;padding:14px 18px;box-shadow:0 2px 8px #0004}
-  #toolbar .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1180px;margin:auto}
-  #toolbar h1{font-size:18px;margin:0 12px 0 0}.btn{border:0;border-radius:5px;padding:9px 12px;font-weight:700;cursor:pointer;background:var(--paper);color:var(--toolbar)}.btn.primary{background:var(--accent)}.btn.danger{background:#fff0f0;color:#8a1c16}.small{font-size:12px;line-height:1.35;max-width:1180px;margin:10px auto 0;color:#e5edf4}.small code{background:var(--toolbar2);padding:1px 4px;border-radius:3px}
-  #screen-book{width:calc(2 * var(--a4w));max-width:calc(100vw - 30px);margin:18px auto 34px;display:grid;gap:16px}
-  .screen-spread{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.screen-label{grid-column:1/-1;font-size:15px;font-weight:bold;color:var(--toolbar2);margin:4px 0 -6px}
-  .page{width:var(--a4w);height:var(--a4h);max-width:100%;margin:auto;background:var(--paper);box-shadow:0 2px 10px #0003;overflow:hidden;position:relative}
-  .photo-page{padding:10mm;background:var(--paper)}.photo-drop{width:100%;height:100%;border:2px dashed var(--photo-border);background:linear-gradient(135deg,var(--photo1),var(--photo2));display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;cursor:pointer}.photo-drop.dragover{outline:5px solid #f6c85f;border-color:var(--toolbar)}.photo-drop img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.photo-label{position:relative;z-index:1;background:#ffffffd9;border-radius:7px;padding:15px 18px;max-width:80%;color:var(--toolbar2);font-weight:700;line-height:1.45}.photo-label span{display:block;font-weight:400;font-size:12px;margin-top:6px}.photo-drop.has-image .photo-label{display:none}.photo-caption{position:absolute;left:14mm;right:14mm;bottom:14mm;text-align:center;background:#ffffffd9;padding:5px 8px;font-size:12px;color:#243b53;border-radius:3px}
-  .calendar-page{padding:7mm 9mm 6mm;background:var(--paper)}.month-title{display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid var(--toolbar);padding-bottom:2.5mm;margin-bottom:2.5mm}.month-title h2{font-size:24px;letter-spacing:.8px;margin:0;color:var(--toolbar)}.month-title .year{font-weight:700;font-size:14px;color:var(--muted)}.calendar{width:100%;border-collapse:collapse;table-layout:fixed}.calendar th{height:7mm;text-transform:uppercase;font-size:10px;letter-spacing:.25px;color:#fff;background:var(--toolbar2);border:1px solid #fff}.calendar th:first-child{background:var(--weekend)}.calendar th:last-child{background:var(--weekend)}.calendar td{height:22.5mm;vertical-align:top;border:1px solid var(--line);padding:1.7mm 2.1mm 1mm;position:relative}.calendar td.weekend{background:color-mix(in srgb,var(--paper) 92%,var(--screen))}.calendar td.empty{background:color-mix(in srgb,var(--paper) 84%,var(--screen))}.daynum{font-size:15px;font-weight:700;line-height:1}.weekend .daynum{color:var(--weekend)}.markers{margin-top:1.2mm;display:flex;flex-direction:column;gap:.7mm}.marker{font-size:7px;line-height:1.12;border-left:3px solid;padding-left:2px;overflow-wrap:anywhere}.fed{border-color:var(--red);color:var(--red)}.arm{border-color:var(--blue);color:var(--blue)}.rdo{border-color:var(--green);color:var(--green);font-weight:bold}.pay{border-color:var(--purple);color:var(--purple);font-weight:bold}.intl{border-color:var(--intl);color:var(--intl)}.birthday{border-color:var(--birthday);color:var(--birthday);font-weight:bold}.custom{border-color:var(--custom);color:var(--custom)}.month-footer{position:absolute;bottom:5mm;left:9mm;right:9mm;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:2mm;font-size:7.2px;color:#52606d}.legend{display:flex;gap:7px;flex-wrap:wrap}.key{white-space:nowrap}.key b{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:2px}.key-fed{background:var(--red)}.key-arm{background:var(--blue)}.key-rdo{background:var(--green)}.key-pay{background:var(--purple)}.key-intl{background:var(--intl)}.key-birthday{background:var(--birthday)}.note{max-width:110mm;text-align:right}
-  .print-only{display:none}.print-side{width:var(--a4w);height:var(--a4h);position:relative;overflow:hidden;background:#fff}.print-back .rotate-back{width:var(--a4w);height:var(--a4h);transform:rotate(180deg);transform-origin:center center}.print-back .photo-caption{transform:rotate(0deg)}
-  .warning{background:#fff7df;color:#634b00;border:1px solid #e0b84b;padding:8px 10px;border-radius:5px;font-size:12px}
-  @media(max-width:1100px){#screen-book{width:var(--a4w);}.screen-spread{grid-template-columns:1fr}.screen-label{grid-column:auto}.page{max-width:calc(100vw - 30px);height:auto;aspect-ratio:297/210}.calendar-page{min-height:0}.calendar td{height:calc((100vw - 60px)/7 * .47)}}
-  @page{size:A4 landscape;margin:0}
-  @media print{body{background:#fff}#toolbar,#screen-book{display:none!important}.print-only{display:block!important}.print-side{break-after:page;page-break-after:always}.print-side:last-child{break-after:auto;page-break-after:auto}.photo-page,.calendar-page{width:297mm;height:210mm;max-width:none;margin:0;box-shadow:none}.calendar td{height:22.5mm}.print-back .photo-page{padding:10mm}.photo-drop{border:0}.photo-label{display:none}.print-cover-blank{background:#fff}}
-  @media print {
-  html, body {
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100%;
-    background: #fff !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  /* Hide all controls and instructions */
-  #toolbar,
-  #screen-book,
-  .screen-label,
-  .warning,
-  .small {
-    display: none !important;
-  }
-
-  /* Print only the actual calendar pages */
-  #print-book,
-  .print-only {
-    display: block !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100% !important;
-  }
-
-  .print-side {
-    width: var(--a4w) !important;
-    height: var(--a4h) !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-    box-shadow: none !important;
-    overflow: hidden !important;
-    position: relative;
-    break-after: page;
-    page-break-after: always;
-  }
-
-  .print-side:last-child {
-    break-after: auto;
-    page-break-after: auto;
-  }
-
-  /* Photo pages: image only */
-  .photo-page,
-  .photo-drop {
-    width: 100% !important;
-    height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-    box-shadow: none !important;
-    overflow: hidden !important;
-  }
-
-  .photo-drop img {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-  }
-
-  .photo-label,
-  .photo-caption {
-    display: none !important;
-  }
-
-  /* Calendar pages: keep dates and events, remove extra writing */
-  .calendar-page {
-    width: 297mm !important;
-    height: 210mm !important;
-    margin: 0 !important;
-    box-shadow: none !important;
-    overflow: hidden !important;
-  }
-
-  .month-footer,
-  .legend,
-  .note,
-  .screen-label {
-    display: none !important;
-  }
-
-  /* Preserve duplex photo rotation */
-  .print-back .rotate-back {
-    width: var(--a4w) !important;
-    height: var(--a4h) !important;
-    transform-origin: center center;
-  }
-
-  .print-cover-blank {
-    background: #fff !important;
-  }
-}
-  
-/* ===== FIXED A4 LANDSCAPE MONTHLY CALENDAR ===== */
-
-/* Keep the calendar page at the same A4 landscape dimensions as the photo page. */
-.calendar-page {
-    box-sizing: border-box;
-    width: 297mm !important;
-    height: 210mm !important;
-    padding: 8mm !important;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-/* Month heading */
-.month-title {
-    flex: 0 0 auto;
-    margin: 0 0 3mm !important;
-    padding: 0 0 2.5mm !important;
-}
-
-.month-title h2 {
-    font-size: 32px !important;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.month-title .year {
-    font-size: 19px !important;
-}
-
-/* Fixed table height: one heading row plus six identical date rows. */
-.calendar {
-    width: 100%;
-    height: 174mm !important;
-    flex: 0 0 174mm !important;
-    table-layout: fixed;
-    border-collapse: collapse;
-}
-
-.calendar thead {
-    height: 9mm !important;
-}
-
-.calendar th {
-    height: 9mm !important;
-    padding: 1mm !important;
-    font-size: 13px !important;
-    font-weight: 700;
-}
-
-.calendar tbody {
-    height: 165mm !important;
-}
-
-.calendar tbody tr {
-    height: 27.5mm !important;
-}
-
-.calendar td {
-    height: 27.5mm !important;
-    padding: 2mm !important;
-    vertical-align: top;
-    overflow: hidden;
-}
-
-/* Date numbers */
-.daynum {
-    font-size: 22px !important;
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 1mm;
-}
-
-/* Smaller, wrapping event labels */
-.markers {
-    margin-top: 1mm !important;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6mm !important;
-    max-height: 19mm;
-    overflow: hidden;
-}
-
-.marker {
-    font-size: 8px !important;
-    line-height: 1.15 !important;
-    font-weight: 500;
-    padding-left: 2px !important;
-    white-space: normal;
-    overflow-wrap: anywhere;
-}
-
-/* Hide the footer and notes, as requested. */
-.month-footer {
-    display: none !important;
-}
-
-/* Print in landscape, matching the original photo-page orientation. */
-@media print {
-    @page {
-        size: A4 landscape;
-        margin: 0;
-    }
-
-    .calendar-page {
-        width: 297mm !important;
-        height: 210mm !important;
-        padding: 8mm !important;
-        margin: 0 !important;
-        box-sizing: border-box !important;
-    }
-
-    .calendar {
-        height: 174mm !important;
-        flex: 0 0 174mm !important;
-    }
-
-    .calendar tbody tr,
-    .calendar td {
-        height: 27.5mm !important;
-    }
-}
-
+:root{--navy:#102a43;--blue:#145da0;--bg:#eef3f7;--line:#c9d6df;--ink:#17202a}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px Arial,Helvetica,sans-serif;color:var(--ink)}header{background:linear-gradient(120deg,#102a43,#1b5f8a);color:#fff;padding:34px 20px}header div,main{max-width:1040px;margin:auto}h1{margin:0 0 8px;font-size:29px}header p{margin:0;line-height:1.45;max-width:800px}.card{background:#fff;border:1px solid var(--line);box-shadow:0 2px 6px #0001;border-radius:8px;padding:20px;margin:18px 0}h2{font-size:19px;margin:0 0 12px;color:#102a43}h3{font-size:15px;margin:15px 0 8px}label{display:inline-flex;align-items:center;gap:6px;margin:5px 16px 5px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.checks{display:flex;flex-wrap:wrap}.muted{font-size:12px;line-height:1.4;color:#52606d}.formrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:8px 0}input[type=date],input[type=number],input[type=text],textarea,select{border:1px solid #9fb3c8;border-radius:4px;padding:7px;font:inherit}input[type=number]{width:75px}textarea{width:100%;min-height:74px;resize:vertical}.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.theme{display:block;border:2px solid transparent;border-radius:7px;padding:9px;background:#f6f8fa;cursor:pointer}.theme:has(input:checked){border-color:#145da0}.swatches{display:flex;height:16px;border-radius:3px;overflow:hidden;margin-bottom:7px}.swatches i{display:block;flex:1}.classic i:nth-child(1){background:#102a43}.classic i:nth-child(2){background:#b42318}.classic i:nth-child(3){background:#145da0}.forest i:nth-child(1){background:#193a2b}.forest i:nth-child(2){background:#277a5b}.forest i:nth-child(3){background:#a24222}.sunset i:nth-child(1){background:#3b254d}.sunset i:nth-child(2){background:#be3e52}.sunset i:nth-child(3){background:#d16f42}.slate i:nth-child(1){background:#263238}.slate i:nth-child(2){background:#546e7a}.slate i:nth-child(3){background:#90a4ae}.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.button{border:0;border-radius:6px;padding:12px 16px;color:#fff;background:#145da0;font-weight:bold;cursor:pointer}.button.secondary{background:#52606d}.notice{display:none;margin-top:12px;background:#fff7df;color:#634b00;border:1px solid #e0b84b;border-radius:5px;padding:9px;font-size:13px}@media(max-width:650px){.grid{grid-template-columns:1fr}.theme-grid{grid-template-columns:repeat(2,1fr)}header{padding:25px 16px}main{padding:0 12px}}
 </style>
 </head>
 <body>
-<section id="toolbar">
- <div class="row"><h1>Hanging Calendar — Landscape</h1><button class="btn primary" onclick="window.print()">Print calendar</button><button class="btn" onclick="document.getElementById('imagePicker').click()">Choose photo for selected page</button><button id="rotationToggle" class="btn" onclick="toggleBackRotation()">Back photos: 180° ON</button><button class="btn" onclick="restorePhotoFolder()">Choose / restore photo folder</button><button class="btn danger" onclick="clearSelected()">Clear selected photo</button><button class="btn danger" onclick="clearSavedPhotoState()">Clear saved captions</button><input id="imagePicker" type="file" accept="image/*" hidden><input id="folderPicker" type="file" accept="image/*" webkitdirectory multiple hidden><span id="selectedStatus">Selected: January photo</span><span id="folderStatus" style="font-size:12px;color:#e5edf4"></span><span id="configSummary" style="font-size:12px;color:#e5edf4"></span></div>
- <div class="small"><b>Use:</b> Click a month photo box, then drag an image onto it or choose a file. Captions save automatically in this browser. Choose/restore a photo folder to restore saved image names at once; photo files themselves are not saved. The print sequence is: January photo / blank back; January calendar / <b>February photo rotated 180°</b>; February calendar / <b>March photo rotated 180°</b>; and so on; December calendar / blank back. Print duplex using <b>Flip on long edge</b> for the top-bound landscape calendar; run one two-sided test sheet first because printer drivers vary. Edit events in the <code>EVENTS</code> section near the bottom of this file if needed.</div>
-</section>
-<main id="screen-book"></main>
-<section id="print-book" class="print-only"></section>
+<header><div><h1>Hanging Calendar Setup</h1><p>Choose the events, holidays, colors, and back-photo rotation first. Then open the landscape calendar, add your monthly photos, and type captions. Captions and photo names save locally in your browser.</p></div></header>
+<main>
+<form id="setup">
+<section class="card"><h2>1. Choose calendar year</h2><div class="formrow"><label for="calYear">Year</label><input id="calYear" type="number" value="2027" min="1900" max="2100" required><span class="muted">Use 2028, 2029, or any year from 1900–2100. Holiday rules and monthly dates regenerate for the selected year.</span></div></section>
+<section class="card"><h2>2. Choose holidays</h2><div class="checks">
+<label><input type="checkbox" name="country" value="US" checked> United States — federal holidays</label><label><input type="checkbox" name="country" value="AM" checked> Armenia</label><label><input type="checkbox" name="country" value="LB"> Lebanon — national and public holidays</label><label><input type="checkbox" name="country" value="CA"> Canada — federal planning dates</label><label><input type="checkbox" name="country" value="GB"> United Kingdom — England/Wales bank holidays</label><label><input type="checkbox" name="country" value="DE"> Germany — national planning dates</label><label><input type="checkbox" name="country" value="FR"> France — national planning dates</label>
+</div><p class="muted">You may select multiple countries. Holiday rules regenerate for the chosen year. Lebanon’s fixed and Christian observances regenerate; its 2027 Islamic lunar-date entries are included only for 2027 and are marked provisional. For other years, add locally confirmed lunar dates under “Other important dates.” Country schedules remain planning aids, not leave/duty determinations. Use “Other important dates” below for a country not listed.</p></section>
+<section class="card"><h2>3. Add work and pay schedules</h2><div class="grid"><div><h3><label><input id="rdoOn" type="checkbox" checked> RDO / recurring day off</label></h3><div class="formrow"><span>Start</span><input id="rdoStart" type="date" value="2027-01-08"><span>Every</span><input id="rdoEvery" type="number" value="14" min="1" max="366"><span>days</span></div><input id="rdoLabel" type="text" value="RDO" aria-label="RDO label"></div><div><h3><label><input id="payOn" type="checkbox" checked> Paydays / recurring schedule</label></h3><div class="formrow"><span>Start</span><input id="payStart" type="date" value="2027-01-20"><span>Every</span><input id="payEvery" type="number" value="14" min="1" max="366"><span>days</span></div><input id="payLabel" type="text" value="Payday" aria-label="Payday label"></div></div><p class="muted">The start date may be in an earlier year. This preserves continuous biweekly RDO/payday patterns when you create a later calendar year. Adjust the first date, frequency, label, or turn either schedule off.</p></section>
+<section class="card"><h2>4. Add birthdays and other important dates</h2><div class="grid"><div><h3>Birthdays / anniversaries</h3><textarea id="birthdays" placeholder="Name, MM-DD&#10;Alex, 02-14&#10;Anniversary, 09-21"></textarea><p class="muted">One entry per line. These recur in the selected year and appear as “Birthday: Name.”</p></div><div><h3>Other important dates</h3><textarea id="custom" placeholder="YYYY-MM-DD, Event label&#10;2028-03-12, Appointment&#10;2028-06-01, School starts"></textarea><p class="muted">One entry per line. Use this for travel, school, training, country-specific holidays, reminders, and other one-time dates.</p></div></div></section>
+<section class="card"><h2>5. Choose a calendar theme</h2><div class="theme-grid">
+<label class="theme"><input type="radio" name="theme" value="classic" checked><span class="swatches classic"><i></i><i></i><i></i></span>Classic navy</label>
+<label class="theme"><input type="radio" name="theme" value="forest"><span class="swatches forest"><i></i><i></i><i></i></span>Forest</label>
+<label class="theme"><input type="radio" name="theme" value="sunset"><span class="swatches sunset"><i></i><i></i><i></i></span>Sunset</label>
+<label class="theme"><input type="radio" name="theme" value="slate"><span class="swatches slate"><i></i><i></i><i></i></span>Slate</label>
+</div><p class="muted">Each built-in template changes the calendar toolbar, calendar headers, weekend color, event colors, photo placeholder, page color, and print colors. This launcher does not download external online templates or images.</p></section>
+<section class="card"><h2>6. Back photo rotation</h2><div class="formrow"><label><input type="radio" name="backRotation" value="on" checked> ON — rotate every back-side photo 180°</label><label><input type="radio" name="backRotation" value="off"> OFF — leave back-side photos upright</label></div><p class="muted">ON is recommended for this top-bound flip calendar. You can also change this later using the “Back photos: 180° ON/OFF” button in the calendar toolbar.</p></section>
+<section class="card"><h2>7. Open your landscape calendar</h2><div class="actions"><button class="button" type="button" onclick="launch()">Open Landscape Calendar</button><button class="button secondary" type="button" onclick="clearSettings()">Reset setup</button></div><div class="notice" id="notice">Your selections were sent to the calendar. If settings do not load, make sure both HTML files are in the same folder and reopen the calendar using this setup page.</div><p class="muted">Print A4 landscape, duplex, and choose “Flip on long edge.” Print one test sheet first because printer drivers vary.</p></section>
+</form>
+</main>
 <script>
-/* ===== Editable schedule data =====
-   Federal entries match OPM's 2027 Federal Holiday Schedule.
-   Armenian entries are included as public-holiday/commemorative dates for planning; validate local closures and any government-moved workdays before relying on them for leave or duty scheduling.
-   Paydays were extrapolated every 14 days from the user-provided Jan 20, Feb 3, Feb 17, Mar 3, Mar 17, Mar 31, Apr 14, and Apr 28 sequence. */
-/* User-selected settings are passed by the setup page. */
-const USER_CONFIG = (()=>{try{const raw=localStorage.getItem('hangingCalendarConfig')||localStorage.getItem('hangingCalendar2027Config')||(location.search.includes('config=1')?window.name:'');return raw?JSON.parse(raw):null}catch(e){return null}})();
-const YEAR=Number.isInteger(Number(USER_CONFIG?.year))&&Number(USER_CONFIG.year)>=1900&&Number(USER_CONFIG.year)<=2100?Number(USER_CONFIG.year):2027;
-const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const suggested=['Suggested: a favorite cover photo','Suggested: winter mountains or family photo','Suggested: cultural pattern or winter photo','Suggested: spring flowers','Suggested: historic church or landscape','Suggested: family celebration or wildflowers','Suggested: summer mountains or lake','Suggested: Independence / summer scene','Suggested: travel or family photo','Suggested: harvest / autumn landscape','Suggested: fall foliage','Suggested: remembrance / family photo','Suggested: festive lights or winter photo'];
-const EVENTS={};
-function add(date,type,label){(EVENTS[date]??=[]).push({type,label});}
-function iso(y,m,d){return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
-function addY(m,d,type,label){add(iso(YEAR,m,d),type,label)}
-function nthDow(m,dow,n){let d=new Date(YEAR,m-1,1,12);d.setDate(1+(dow-d.getDay()+7)%7+7*(n-1));return d}
-function lastDow(m,dow){let d=new Date(YEAR,m,0,12);d.setDate(d.getDate()-(d.getDay()-dow+7)%7);return d}
-function westernEaster(){const y=YEAR,a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;return new Date(y,mo-1,day,12)}
-function orthodoxEaster(){const y=YEAR,a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,mo=Math.floor((d+e+114)/31),day=(d+e+114)%31+1;const j=new Date(y,mo-1,day,12);j.setDate(j.getDate()+(y>=1900&&y<=2099?13:14));return j}
-function addDate(d,type,label){add(fmt(d),type,label)}
-function addObserved(m,d,label,type='fed'){const x=new Date(YEAR,m-1,d,12);if(x.getDay()===6)x.setDate(x.getDate()-1);else if(x.getDay()===0)x.setDate(x.getDate()+1);if(x.getFullYear()===YEAR)addDate(x,type,label)}
-function addUS(){addObserved(1,1,'New Year’s Day');addDate(nthDow(1,1,3),'fed','Martin Luther King Jr. Day');addDate(nthDow(2,1,3),'fed','Washington’s Birthday');addDate(lastDow(5,1),'fed','Memorial Day');addObserved(6,19,'Juneteenth National Independence Day');addObserved(7,4,'Independence Day');addDate(nthDow(9,1,1),'fed','Labor Day');addDate(nthDow(10,1,2),'fed','Columbus Day');addObserved(11,11,'Veterans Day');addDate(nthDow(11,4,4),'fed','Thanksgiving Day');addObserved(12,25,'Christmas Day')}
-function addAM(){[[1,1,'New Year holiday'],[1,2,'New Year holiday'],[1,6,'Christmas and Theophany'],[1,28,'Army Day'],[3,8,'International Women’s Day'],[4,7,'Motherhood and Beauty Day'],[4,24,'Armenian Genocide Remembrance Day'],[5,1,'Labor Day'],[5,9,'Victory and Peace Day'],[5,28,'Republic Day'],[7,5,'Constitution Day'],[9,21,'Independence Day'],[12,7,'Spitak Earthquake Remembrance Day'],[12,31,'New Year holiday']].forEach(x=>addY(x[0],x[1],'arm','AM: '+x[2]));let e=westernEaster();addDate(e,'arm','AM: Easter Sunday');e.setDate(e.getDate()+1);addDate(e,'arm','AM: Easter Monday');addDate(nthDow(10,6,2),'arm','AM: Holy Translators’ Day')}
-function addCA(){addObserved(1,1,'New Year’s Day','intl');let e=westernEaster();e.setDate(e.getDate()-2);addDate(e,'intl','Good Friday');let v=new Date(YEAR,4,24,12);v.setDate(v.getDate()-(v.getDay()-1+7)%7);addDate(v,'intl','Victoria Day');addObserved(7,1,'Canada Day','intl');addDate(nthDow(9,1,1),'intl','Labour Day');addY(9,30,'intl','National Day for Truth and Reconciliation');addDate(nthDow(10,1,2),'intl','Thanksgiving');addY(11,11,'intl','Remembrance Day');addObserved(12,25,'Christmas Day','intl');addObserved(12,26,'Boxing Day','intl')}
-function addGB(){addObserved(1,1,'New Year’s Day','intl');let e=westernEaster();e.setDate(e.getDate()-2);addDate(e,'intl','Good Friday');e.setDate(e.getDate()+3);addDate(e,'intl','Easter Monday');addDate(nthDow(5,1,1),'intl','Early May bank holiday');addDate(lastDow(5,1),'intl','Spring bank holiday');addDate(lastDow(8,1),'intl','Summer bank holiday');addObserved(12,25,'Christmas Day','intl');addObserved(12,26,'Boxing Day','intl')}
-function addDE(){addY(1,1,'intl','New Year’s Day');let e=westernEaster();e.setDate(e.getDate()-2);addDate(e,'intl','Good Friday');e.setDate(e.getDate()+3);addDate(e,'intl','Easter Monday');addY(5,1,'intl','Labour Day');e=westernEaster();e.setDate(e.getDate()+39);addDate(e,'intl','Ascension Day');e=westernEaster();e.setDate(e.getDate()+50);addDate(e,'intl','Whit Monday');addY(10,3,'intl','German Unity Day');addY(12,25,'intl','Christmas Day');addY(12,26,'intl','Second Day of Christmas')}
-function addFR(){addY(1,1,'intl','New Year’s Day');let e=westernEaster();e.setDate(e.getDate()+1);addDate(e,'intl','Easter Monday');[[5,1,'Labour Day'],[5,8,'Victory in Europe Day'],[7,14,'Bastille Day'],[8,15,'Assumption Day'],[11,1,'All Saints’ Day'],[11,11,'Armistice Day'],[12,25,'Christmas Day']].forEach(x=>addY(x[0],x[1],'intl',x[2]));e=westernEaster();e.setDate(e.getDate()+39);addDate(e,'intl','Ascension Day');e=westernEaster();e.setDate(e.getDate()+50);addDate(e,'intl','Whit Monday')}
-function addLB(){[[1,1,'New Year’s Day'],[1,6,'Armenian Orthodox Christmas'],[2,9,'St. Maron’s Day'],[3,25,'Annunciation'],[5,1,'Labour Day'],[5,9,'Resistance and Liberation holiday'],[5,25,'Liberation and Resistance Day'],[8,15,'Assumption Day'],[11,1,'All Saints’ Day'],[11,22,'Independence Day'],[12,25,'Christmas Day']].forEach(x=>addY(x[0],x[1],'intl','LB: '+x[2]));let e=westernEaster();e.setDate(e.getDate()-2);addDate(e,'intl','LB: Good Friday (Latin)');e.setDate(e.getDate()+3);addDate(e,'intl','LB: Easter Monday (Latin)');e=orthodoxEaster();e.setDate(e.getDate()-2);addDate(e,'intl','LB: Orthodox Good Friday');e.setDate(e.getDate()+2);addDate(e,'intl','LB: Orthodox Easter Monday');if(YEAR===2027)[[3,9,'Eid al-Fitr (provisional)'],[3,10,'Eid al-Fitr holiday (provisional)'],[5,16,'Eid al-Adha (provisional)'],[5,17,'Eid al-Adha holiday (provisional)'],[6,6,'Hijri New Year (provisional)'],[6,15,'Ashura (provisional)'],[8,14,'Prophet’s Birthday (provisional)']].forEach(x=>addY(x[0],x[1],'intl','LB: '+x[2]))}
-const COUNTRY_BUILDERS={US:addUS,AM:addAM,LB:addLB,CA:addCA,GB:addGB,DE:addDE,FR:addFR};
-const THEMES={classic:{ink:'#17202a',muted:'#566573',line:'#cfd6dc',red:'#b42318',blue:'#145da0',green:'#137333',purple:'#7047a8',paper:'#ffffff',toolbar:'#102a43',toolbar2:'#243b53',weekend:'#9b2226',accent:'#f6c85f',screen:'#e8edf1',photo1:'#eff5f8',photo2:'#d9e2ec','photo-border':'#829ab1',intl:'#b26a00',birthday:'#d1498b',custom:'#566573'},forest:{ink:'#173d2a',muted:'#4f6b5b',line:'#bdd1c2',red:'#a33e2d',blue:'#28795a',green:'#0b6e4f',purple:'#746021',paper:'#f8fcf8',toolbar:'#1f4d36',toolbar2:'#36745a',weekend:'#9b4431',accent:'#c9dc72',screen:'#e5efe8',photo1:'#eaf4ec',photo2:'#cae2d0','photo-border':'#5b9a70',intl:'#8a6216',birthday:'#b94673',custom:'#52705c'},sunset:{ink:'#472c45',muted:'#785761',line:'#ebd2c5',red:'#bd3c54',blue:'#c9653f',green:'#667c32',purple:'#78509e',paper:'#fffaf7',toolbar:'#542d55',toolbar2:'#8a4259',weekend:'#c44750',accent:'#ffc56d',screen:'#faece7',photo1:'#fff0e8',photo2:'#f6cfbc','photo-border':'#d68160',intl:'#a45425',birthday:'#be3c7c',custom:'#7a5b62'},slate:{ink:'#263238',muted:'#5c6f78',line:'#c7d1d5',red:'#455a64',blue:'#546e7a',green:'#3f6b61',purple:'#607d8b',paper:'#fbfcfc',toolbar:'#37474f',toolbar2:'#607d8b',weekend:'#607d8b',accent:'#b0bec5',screen:'#eceff1',photo1:'#f1f5f6',photo2:'#d4dee2','photo-border':'#78909c',intl:'#607d8b',birthday:'#8b5f7f',custom:'#607d8b'}};
-function clearAllEvents(){Object.keys(EVENTS).forEach(k=>delete EVENTS[k])}
-function addRepeat(s,cls,label){if(!s?.enabled||!/^\d{4}-\d\d-\d\d$/.test(s.start))return;let d=new Date(s.start+'T12:00:00'),i=Math.max(1,Math.min(366,Number(s.interval)||14)),last=new Date(YEAR,11,31,12);while(d.getFullYear()<YEAR)d.setDate(d.getDate()+i);while(d<=last){if(d.getFullYear()===YEAR)addDate(d,cls,label);d.setDate(d.getDate()+i)}}
-function applyUserConfig(){if(!USER_CONFIG)return;clearAllEvents();(USER_CONFIG.countries||[]).forEach(c=>COUNTRY_BUILDERS[c]?.());addRepeat(USER_CONFIG.rdo,'rdo',USER_CONFIG.rdo?.label||'RDO');addRepeat(USER_CONFIG.pay,'pay',USER_CONFIG.pay?.label||'Payday');(USER_CONFIG.birthdays||[]).forEach(x=>{if(/^\d\d-\d\d$/.test(x.date)&&x.name)add(iso(YEAR,...x.date.split('-').map(Number)),'birthday','Birthday: '+x.name)});(USER_CONFIG.custom||[]).forEach(x=>{if(new RegExp('^'+YEAR+'-\\d\\d-\\d\\d$').test(x.date)&&x.label)add(x.date,'custom',x.label)});const theme=THEMES[USER_CONFIG.theme]||THEMES.classic;Object.entries(theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));document.title=YEAR+' Hanging Calendar — '+(USER_CONFIG.theme||'classic')+' theme';const summary=document.getElementById('configSummary');if(summary)summary.textContent='Settings loaded: '+YEAR+' | '+((USER_CONFIG.countries||[]).join(', ')||'no country holidays')+' | RDO: '+(USER_CONFIG.rdo?.enabled?'on':'off')+' | Pay: '+(USER_CONFIG.pay?.enabled?'on':'off')+' | Theme: '+(USER_CONFIG.theme||'classic')}
-// U.S. Federal holidays / observed dates (OPM 2027 schedule)
-[['2027-01-01','New Year’s Day'],['2027-01-18','Martin Luther King Jr. Day'],['2027-02-15','Washington’s Birthday'],['2027-05-31','Memorial Day'],['2027-06-18','Juneteenth (observed)'],['2027-07-05','Independence Day (observed)'],['2027-09-06','Labor Day'],['2027-10-11','Columbus Day'],['2027-11-11','Veterans Day'],['2027-11-25','Thanksgiving Day'],['2027-12-24','Christmas Day (observed)']].forEach(x=>add(x[0],'fed',x[1]));
-// Republic of Armenia public holidays / national commemorations; confirm actual non-working days locally.
-[['2027-01-01','New Year holiday'],['2027-01-02','New Year holiday'],['2027-01-06','Christmas and Theophany'],['2027-01-28','Army Day'],['2027-03-08','International Women’s Day'],['2027-04-04','Easter Sunday'],['2027-04-05','Easter Monday'],['2027-04-24','Armenian Genocide Remembrance Day'],['2027-05-01','Labor Day'],['2027-05-09','Victory and Peace Day'],['2027-05-28','Republic Day'],['2027-07-05','Constitution Day'],['2027-09-21','Independence Day'],['2027-10-09','Holy Translators’ Day'],['2027-12-07','Spitak Earthquake Remembrance Day']].forEach(x=>add(x[0],'arm',x[1]));
-// RDO: every other Friday, starting January 8, 2027.
-for(let d=new Date(YEAR,0,8);d.getFullYear()===YEAR;d.setDate(d.getDate()+14)) add(fmt(d),'rdo','RDO');
-// Paydays: every 14 days, derived from supplied Jan 20, 2027 date sequence; no holiday adjustment applied.
-for(let d=new Date(YEAR,0,20);d.getFullYear()===YEAR;d.setDate(d.getDate()+14)) add(fmt(d),'pay','Payday');
-function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-let selected=0;
-const PHOTO_STATE_KEY='hangingCalendarPhotoState:'+YEAR;
-function defaultCaption(i){return months[i]+' '+YEAR}
-function readPhotoState(){try{return JSON.parse(localStorage.getItem(PHOTO_STATE_KEY)||'{}')}catch(e){return {}}}
-const savedPhotoState=readPhotoState();
-const photoData=Array(12).fill(null); // Jan through Dec; image bytes stay only in this open browser session.
-const photoNames=Array.from({length:12},(_,i)=>savedPhotoState.photoNames?.[i]||'');
-const captions=Array.from({length:12},(_,i)=>savedPhotoState.captions?.[i]||defaultCaption(i));
-const configuredRotation=typeof USER_CONFIG?.backRotation==='boolean'?USER_CONFIG.backRotation:null;
-let rotateBackPhotos=configuredRotation===null?savedPhotoState.rotateBackPhotos!==false:configuredRotation;
-function savePhotoState(){try{localStorage.setItem(PHOTO_STATE_KEY,JSON.stringify({photoNames,captions,rotateBackPhotos}))}catch(e){console.warn('Could not save photo names/captions locally.',e)}}
-function updateRotationButton(){const b=document.getElementById('rotationToggle');if(b)b.textContent='Back photos: 180° '+(rotateBackPhotos?'ON':'OFF')}
-function toggleBackRotation(){rotateBackPhotos=!rotateBackPhotos;savePhotoState();updateRotationButton();buildPrint()}
-function photoInner(i){const box=document.createElement('div');box.className='photo-drop';box.dataset.index=i;box.tabIndex=0;box.innerHTML='<div class="photo-label">'+months[i]+' photo<span>'+suggested[i+1]+'<br>Click or drag an image here</span></div>';
- box.addEventListener('click',()=>selectPhoto(i));box.addEventListener('dragover',e=>{e.preventDefault();box.classList.add('dragover')});box.addEventListener('dragleave',()=>box.classList.remove('dragover'));box.addEventListener('drop',e=>{e.preventDefault();box.classList.remove('dragover');selected=i;if(e.dataTransfer.files[0])loadPhoto(e.dataTransfer.files[0],i)});return box}
-function makePhotoPage(i){const page=document.createElement('div');page.className='page photo-page';const box=photoInner(i);page.append(box);const cap=document.createElement('div');cap.className='photo-caption';cap.dataset.index=i;cap.contentEditable=true;cap.spellcheck=true;cap.textContent=captions[i];cap.addEventListener('input',()=>{captions[i]=cap.innerText.replace(/\n/g,' ').trim()||defaultCaption(i);savePhotoState();document.querySelectorAll('.photo-caption[data-index="'+i+'"]').forEach(x=>{if(x!==cap)x.textContent=captions[i]})});page.append(cap);return page}
-function makeCalendarPage(m){const page=document.createElement('div');page.className='page calendar-page';const title=document.createElement('div');title.className='month-title';title.innerHTML='<h2>'+months[m]+'</h2><div class="year">'+YEAR+'</div>';page.append(title);const table=document.createElement('table');table.className='calendar';table.innerHTML='<thead><tr>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead>';
- const body=document.createElement('tbody'), first=new Date(YEAR,m,1).getDay(), days=new Date(YEAR,m+1,0).getDate();let n=1;
- for(let r=0;r<6;r++){let tr=document.createElement('tr');for(let c=0;c<7;c++){let td=document.createElement('td');if(c===0||c===6)td.classList.add('weekend');if((r===0&&c<first)||n>days){td.classList.add('empty')}else{const iso=YEAR+'-'+String(m+1).padStart(2,'0')+'-'+String(n).padStart(2,'0');td.innerHTML='<div class="daynum">'+n+'</div>';const ms=document.createElement('div');ms.className='markers';(EVENTS[iso]||[]).forEach(e=>{const z=document.createElement('div');z.className='marker '+e.type;z.textContent=e.label;ms.append(z)});td.append(ms);n++}tr.append(td)}body.append(tr)}table.append(body);page.append(table);
- const foot=document.createElement('div');foot.className='month-footer';foot.innerHTML='<div class="legend"><span class="key"><b class="key-fed"></b>U.S. federal</span><span class="key"><b class="key-arm"></b>Armenian</span><span class="key"><b class="key-rdo"></b>RDO</span><span class="key"><b class="key-pay"></b>Payday</span><span class="key"><b class="key-intl"></b>Other country</span><span class="key"><b class="key-birthday"></b>Birthday</span></div><div class="note">RDO: alternate Fridays from Jan 8. Payday: 14-day pattern from Jan 20; verify holiday changes.</div>';page.append(foot);return page}
-function cloneForPrint(el){return el.cloneNode(true)}
-function blankPrintPage(){const b=document.createElement('div');b.className='print-side print-cover-blank';return b}
-function build(){const screen=document.getElementById('screen-book');screen.innerHTML='';let a=document.createElement('div');a.className='screen-spread';a.innerHTML='<div class="screen-label">Initial hanging view — January photo above January</div>';a.append(makePhotoPage(0),makeCalendarPage(0));screen.append(a);for(let m=1;m<12;m++){let s=document.createElement('div');s.className='screen-spread';s.innerHTML='<div class="screen-label">After flipping '+months[m-1]+' — '+months[m]+' photo is above '+months[m]+'</div>';s.append(makePhotoPage(m),makeCalendarPage(m));screen.append(s)}renderImages();buildPrint()}
-function buildPrint(){const p=document.getElementById('print-book');p.innerHTML='';let cover=document.createElement('div');cover.className='print-side';cover.append(cloneForPrint(makePhotoPage(0)));p.append(cover,blankPrintPage());for(let m=0;m<12;m++){let front=document.createElement('div');front.className='print-side';front.append(cloneForPrint(makeCalendarPage(m)));p.append(front);if(m<11){let back=document.createElement('div');back.className='print-side print-back';let rot=document.createElement('div');rot.className='rotate-back';rot.style.transform='rotate('+(rotateBackPhotos?180:0)+'deg)';rot.append(cloneForPrint(makePhotoPage(m+1)));back.append(rot);p.append(back)}else p.append(blankPrintPage())}renderImages()}
-function selectPhoto(i){selected=i;document.getElementById('selectedStatus').textContent='Selected: '+months[i]+' photo';document.getElementById('imagePicker').click()}
-function loadPhoto(file,i){if(!file?.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=e=>{photoData[i]=e.target.result;photoNames[i]=file.webkitRelativePath||file.name||'';savePhotoState();renderImages();buildPrint()};reader.readAsDataURL(file)}
-function renderImages(){document.querySelectorAll('.photo-drop').forEach(box=>{const i=Number(box.dataset.index);box.querySelector('img')?.remove();if(photoData[i]){let im=document.createElement('img');im.src=photoData[i];im.alt=months[i]+' photo';box.prepend(im);box.classList.add('has-image')}else box.classList.remove('has-image')})}
-function clearSelected(){photoData[selected]=null;photoNames[selected]='';savePhotoState();renderImages();buildPrint()}
-function restorePhotoFolder(){document.getElementById('folderPicker').click()}
-function loadFolder(files){const all=Array.from(files).filter(f=>f.type.startsWith('image/')).sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name));if(!all.length)return;let loaded=0;const known=photoNames.some(Boolean);if(known){photoNames.forEach((name,i)=>{if(!name)return;const f=all.find(x=>(x.webkitRelativePath||x.name)===name||x.name===name);if(f){loadPhoto(f,i);loaded++}})}else{all.slice(0,12).forEach((f,i)=>{loadPhoto(f,i);loaded++})}document.getElementById('folderStatus').textContent=known?'Restoring '+loaded+' saved photo name(s) from the selected folder.':'Loading the first '+loaded+' images alphabetically as Jan–Dec.'}
-function clearSavedPhotoState(){if(!confirm('Clear saved photo names and captions for '+YEAR+'? Images already loaded in this tab will remain until refresh.'))return;captions.forEach((_,i)=>{captions[i]=defaultCaption(i);photoNames[i]='';photoData[i]=null});savePhotoState();build();document.getElementById('folderStatus').textContent='Saved photo names and captions cleared.'}
-document.getElementById('imagePicker').addEventListener('change',e=>{if(e.target.files[0])loadPhoto(e.target.files[0],selected);e.target.value=''});
-document.getElementById('folderPicker').addEventListener('change',e=>{loadFolder(e.target.files);e.target.value=''})
-applyUserConfig();
-updateRotationButton();
-build();
+function lines(id){return document.getElementById(id).value.split(/\n/).map(x=>x.trim()).filter(Boolean)}
+function parseBirthday(line){const m=line.match(/^(.+?),\s*(\d{2}-\d{2})$/);return m?{name:m[1].trim(),date:m[2]}:null}
+function parseCustom(line,year){const m=line.match(new RegExp('^('+year+'-\\d{2}-\\d{2}),\\s*(.+)$'));return m?{date:m[1],label:m[2].trim()}:null}
+function schedule(on,start,every,label){return {enabled:document.getElementById(on).checked,start:document.getElementById(start).value,interval:Number(document.getElementById(every).value)||14,label:document.getElementById(label).value.trim()||'Event'}}
+function getConfig(){const year=Number(document.getElementById('calYear').value),bad=[];if(!Number.isInteger(year)||year<1900||year>2100)bad.push('Enter a calendar year from 1900 to 2100.');const birthdays=lines('birthdays').map(parseBirthday);const custom=lines('custom').map(x=>parseCustom(x,year));if(birthdays.some(x=>!x))bad.push('Birthdays must use: Name, MM-DD');if(custom.some(x=>!x))bad.push('Other important dates must use: '+year+'-MM-DD, Event label');if(bad.length){alert(bad.join('\n'));return null}return {version:4,year,countries:[...document.querySelectorAll('input[name=country]:checked')].map(x=>x.value),theme:document.querySelector('input[name=theme]:checked').value,backRotation:document.querySelector('input[name=backRotation]:checked').value==='on',rdo:schedule('rdoOn','rdoStart','rdoEvery','rdoLabel'),pay:schedule('payOn','payStart','payEvery','payLabel'),birthdays:birthdays.filter(Boolean),custom:custom.filter(Boolean)}}
+function launch(){const c=getConfig();if(!c)return;const data=JSON.stringify(c);try{localStorage.setItem('hangingCalendarConfig',data);localStorage.setItem('hangingCalendar2027Config',data)}catch(e){}window.name=data;document.getElementById('notice').style.display='block';location.href='2027_hanging_calendar_landscape_editable.html?config=1#cfg='+encodeURIComponent(data)}
+function clearSettings(){try{localStorage.removeItem('hangingCalendarConfig');localStorage.removeItem('hangingCalendar2027Config')}catch(e){}window.name='';document.getElementById('setup').reset();document.getElementById('rdoOn').checked=true;document.getElementById('payOn').checked=true;document.getElementById('notice').style.display='none'}
 </script>
-</body></html>
+</body>
+</html>
