@@ -5,84 +5,123 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hanging Calendar — Landscape Editable</title>
 <style>
- 
-/* ===== EVENT TEXT AUTO-FIT ===== */
+
+/* ===== FIXED A4 LANDSCAPE MONTHLY CALENDAR ===== */
+
+.calendar-page {
+    box-sizing: border-box;
+    width: 297mm !important;
+    height: 210mm !important;
+    padding: 8mm !important;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Month and year */
+.month-title {
+    flex: 0 0 auto;
+    margin-bottom: 3mm !important;
+    padding-bottom: 2.5mm !important;
+}
+
+.month-title h2 {
+    font-size: 32px !important;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.month-title .year {
+    font-size: 19px !important;
+}
+
+/* Fixed calendar table */
+.calendar {
+    width: 100%;
+    height: 170mm !important;
+    flex: 0 0 170mm !important;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* Weekday headings */
+.calendar th {
+    height: 9mm !important;
+    font-size: 13px !important;
+    font-weight: 700;
+}
+
+/* Exactly six equal date rows */
+.calendar tbody {
+    height: 161mm !important;
+}
 
 .calendar tbody tr {
-    height: 16.6667% !important;
+    height: 26.83mm !important;
 }
 
+/* Every date box has identical dimensions */
 .calendar td {
-    height: auto !important;
-    overflow: hidden !important;
-    vertical-align: top !important;
-    padding: 2.5mm !important;
+    height: 26.83mm !important;
+    padding: 2mm !important;
+    vertical-align: top;
+    overflow: hidden;
 }
 
-/* Event container */
-.markers {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 1mm !important;
-    width: 100% !important;
-    max-height: calc(100% - 12mm);
-    overflow: hidden !important;
-    margin-top: 1.5mm !important;
-}
-
-/* Event text wraps instead of expanding the box */
-.marker {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    word-break: normal !important;
-
-    font-size: clamp(7px, 0.65vw, 11px) !important;
-    line-height: 1.15 !important;
-    font-weight: 600 !important;
-
-    padding-left: 3px !important;
-    border-left-width: 3px !important;
-
-    overflow: hidden !important;
-}
-
-/* Keep date numbers large */
+/* Date numbers */
 .daynum {
-    font-size: 34px !important;
-    font-weight: 800 !important;
-    line-height: 1.1 !important;
-    flex-shrink: 0 !important;
+    font-size: 22px !important;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5mm;
 }
 
-/* Print-specific sizing */
+/* Event text */
+.markers {
+    margin-top: 1mm !important;
+    gap: 0.8mm !important;
+    overflow: hidden;
+    max-height: 19mm;
+}
+
+.marker {
+    font-size: 8px !important;
+    line-height: 1.15 !important;
+    font-weight: 500;
+    padding-left: 2px !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Hide footer */
+.month-footer {
+    display: none !important;
+}
+
+/* Keep the same dimensions when printing */
 @media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
 
+    .calendar-page {
+        width: 297mm !important;
+        height: 210mm !important;
+        padding: 8mm !important;
+    }
+
+    .calendar {
+        height: 170mm !important;
+        flex: 0 0 170mm !important;
+    }
+
+    .calendar tbody tr,
     .calendar td {
-        overflow: hidden !important;
-        padding: 2.5mm !important;
-    }
-
-    .markers {
-        max-height: calc(100% - 12mm) !important;
-        overflow: hidden !important;
-        gap: 1mm !important;
-    }
-
-    .marker {
-        font-size: 10px !important;
-        line-height: 1.15 !important;
-        white-space: normal !important;
-        overflow-wrap: anywhere !important;
-    }
-
-    .daynum {
-        font-size: 34px !important;
+        height: 26.83mm !important;
     }
 }
+
 
 </style>
 </head>
