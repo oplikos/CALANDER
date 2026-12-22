@@ -5,32 +5,437 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hanging Calendar — Landscape Editable</title>
 <style>
-  :root { --a4w: 297mm; --a4h: 210mm; --ink:#17202a; --muted:#566573; --line:#cfd6dc; --red:#b42318; --blue:#145da0; --green:#137333; --purple:#7047a8; --paper:#fff; --toolbar:#102a43; --toolbar2:#243b53; --weekend:#9b2226; --accent:#f6c85f; --screen:#e8edf1; --photo1:#eff5f8; --photo2:#d9e2ec; --photo-border:#829ab1; --intl:#b26a00; --birthday:#d1498b; --custom:#566573; }
-  *{box-sizing:border-box} body{margin:0;background:var(--screen);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-  #toolbar{position:sticky;top:0;z-index:10;background:var(--toolbar);color:#fff;padding:14px 18px;box-shadow:0 2px 8px #0004}
-  #toolbar .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1180px;margin:auto}
-  #toolbar h1{font-size:18px;margin:0 12px 0 0}.btn{border:0;border-radius:5px;padding:9px 12px;font-weight:700;cursor:pointer;background:var(--paper);color:var(--toolbar)}.btn.primary{background:var(--accent)}.btn.danger{background:#fff0f0;color:#8a1c16}.small{font-size:12px;line-height:1.35;max-width:1180px;margin:10px auto 0;color:#e5edf4}.small code{background:var(--toolbar2);padding:1px 4px;border-radius:3px}
-  #screen-book{width:calc(2 * var(--a4w));max-width:calc(100vw - 30px);margin:18px auto 34px;display:grid;gap:16px}
-  .screen-spread{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.screen-label{grid-column:1/-1;font-size:15px;font-weight:bold;color:var(--toolbar2);margin:4px 0 -6px}
-  .page{width:var(--a4w);height:var(--a4h);max-width:100%;margin:auto;background:var(--paper);box-shadow:0 2px 10px #0003;overflow:hidden;position:relative}
-  .photo-page{padding:10mm;background:var(--paper)}.photo-drop{width:100%;height:100%;border:2px dashed var(--photo-border);background:linear-gradient(135deg,var(--photo1),var(--photo2));display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;cursor:pointer}.photo-drop.dragover{outline:5px solid #f6c85f;border-color:var(--toolbar)}.photo-drop img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.photo-label{position:relative;z-index:1;background:#ffffffd9;border-radius:7px;padding:15px 18px;max-width:80%;color:var(--toolbar2);font-weight:700;line-height:1.45}.photo-label span{display:block;font-weight:400;font-size:12px;margin-top:6px}.photo-drop.has-image .photo-label{display:none}.photo-caption{position:absolute;left:14mm;right:14mm;bottom:14mm;text-align:center;background:#ffffffd9;padding:5px 8px;font-size:12px;color:#243b53;border-radius:3px}
-  .calendar-page{padding:7mm 9mm 6mm;background:var(--paper)}.month-title{display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid var(--toolbar);padding-bottom:2.5mm;margin-bottom:2.5mm}.month-title h2{font-size:24px;letter-spacing:.8px;margin:0;color:var(--toolbar)}.month-title .year{font-weight:700;font-size:14px;color:var(--muted)}.calendar{width:100%;border-collapse:collapse;table-layout:fixed}.calendar th{height:7mm;text-transform:uppercase;font-size:10px;letter-spacing:.25px;color:#fff;background:var(--toolbar2);border:1px solid #fff}.calendar th:first-child{background:var(--weekend)}.calendar th:last-child{background:var(--weekend)}.calendar td{height:22.5mm;vertical-align:top;border:1px solid var(--line);padding:1.7mm 2.1mm 1mm;position:relative}.calendar td.weekend{background:color-mix(in srgb,var(--paper) 92%,var(--screen))}.calendar td.empty{background:color-mix(in srgb,var(--paper) 84%,var(--screen))}.daynum{font-size:15px;font-weight:700;line-height:1}.weekend .daynum{color:var(--weekend)}.markers{margin-top:1.2mm;display:flex;flex-direction:column;gap:.7mm}.marker{font-size:7px;line-height:1.12;border-left:3px solid;padding-left:2px;overflow-wrap:anywhere}.fed{border-color:var(--red);color:var(--red)}.arm{border-color:var(--blue);color:var(--blue)}.rdo{border-color:var(--green);color:var(--green);font-weight:bold}.pay{border-color:var(--purple);color:var(--purple);font-weight:bold}.intl{border-color:var(--intl);color:var(--intl)}.birthday{border-color:var(--birthday);color:var(--birthday);font-weight:bold}.custom{border-color:var(--custom);color:var(--custom)}.month-footer{position:absolute;bottom:5mm;left:9mm;right:9mm;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:2mm;font-size:7.2px;color:#52606d}.legend{display:flex;gap:7px;flex-wrap:wrap}.key{white-space:nowrap}.key b{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:2px}.key-fed{background:var(--red)}.key-arm{background:var(--blue)}.key-rdo{background:var(--green)}.key-pay{background:var(--purple)}.key-intl{background:var(--intl)}.key-birthday{background:var(--birthday)}.note{max-width:110mm;text-align:right}
-  .print-only{display:none}.print-side{width:var(--a4w);height:var(--a4h);position:relative;overflow:hidden;background:#fff}.print-back .rotate-back{width:var(--a4w);height:var(--a4h);transform:rotate(180deg);transform-origin:center center}.print-back .photo-caption{transform:rotate(0deg)}
-  .warning{background:#fff7df;color:#634b00;border:1px solid #e0b84b;padding:8px 10px;border-radius:5px;font-size:12px}
-  @media(max-width:1100px){#screen-book{width:var(--a4w);}.screen-spread{grid-template-columns:1fr}.screen-label{grid-column:auto}.page{max-width:calc(100vw - 30px);height:auto;aspect-ratio:297/210}.calendar-page{min-height:0}.calendar td{height:calc((100vw - 60px)/7 * .47)}}
-  @page{size:A4 landscape;margin:0}
-  @media print{body{background:#fff}#toolbar,#screen-book{display:none!important}.print-only{display:block!important}.print-side{break-after:page;page-break-after:always}.print-side:last-child{break-after:auto;page-break-after:auto}.photo-page,.calendar-page{width:297mm;height:210mm;max-width:none;margin:0;box-shadow:none}.calendar td{height:22.5mm}.print-back .photo-page{padding:10mm}.photo-drop{border:0}.photo-label{display:none}.print-cover-blank{background:#fff}}
-  @media print {
-  html, body {
+  
+:root {
+  --a4w: 297mm;
+  --a4h: 210mm;
+  --ink:#17202a;
+  --muted:#566573;
+  --line:#cfd6dc;
+  --red:#b42318;
+  --blue:#145da0;
+  --green:#137333;
+  --purple:#7047a8;
+  --paper:#fff;
+  --toolbar:#102a43;
+  --toolbar2:#243b53;
+  --weekend:#9b2226;
+  --accent:#f6c85f;
+  --screen:#e8edf1;
+  --photo1:#eff5f8;
+  --photo2:#d9e2ec;
+  --photo-border:#829ab1;
+  --intl:#b26a00;
+  --birthday:#d1498b;
+  --custom:#566573;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--screen);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--toolbar);
+  color: white;
+  padding: 14px 18px;
+  box-shadow: 0 2px 8px #0004;
+}
+
+#toolbar .row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 1180px;
+  margin: auto;
+}
+
+#toolbar h1 {
+  font-size: 18px;
+  margin: 0 12px 0 0;
+}
+
+.btn {
+  border: 0;
+  border-radius: 5px;
+  padding: 9px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: white;
+  color: var(--toolbar);
+}
+
+.btn.primary {
+  background: var(--accent);
+}
+
+.btn.danger {
+  background: #fff0f0;
+  color: #8a1c16;
+}
+
+.small {
+  font-size: 12px;
+  line-height: 1.35;
+  max-width: 1180px;
+  margin: 10px auto 0;
+  color: #e5edf4;
+}
+
+.small code {
+  background: var(--toolbar2);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+#screen-book {
+  width: calc(2 * var(--a4w));
+  max-width: calc(100vw - 30px);
+  margin: 18px auto 34px;
+  display: grid;
+  gap: 16px;
+}
+
+.screen-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.screen-label {
+  grid-column: 1/-1;
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--toolbar2);
+  margin: 4px 0 -6px;
+}
+
+.page {
+  width: var(--a4w);
+  height: var(--a4h);
+  max-width: 100%;
+  margin: auto;
+  background: white;
+  box-shadow: 0 2px 10px #0003;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-page {
+  padding: 10mm;
+  background: white;
+}
+
+.photo-drop {
+  width: 100%;
+  height: 100%;
+  border: 2px dashed var(--photo-border);
+  background: linear-gradient(135deg,var(--photo1),var(--photo2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.photo-drop.dragover {
+  outline: 5px solid #f6c85f;
+  border-color: var(--toolbar);
+}
+
+.photo-drop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.photo-label {
+  position: relative;
+  z-index: 1;
+  background: #ffffffd9;
+  border-radius: 7px;
+  padding: 15px 18px;
+  max-width: 80%;
+  color: var(--toolbar2);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.photo-label span {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.photo-drop.has-image .photo-label {
+  display: none;
+}
+
+.photo-caption {
+  position: absolute;
+  left: 14mm;
+  right: 14mm;
+  bottom: 14mm;
+  text-align: center;
+  background: #ffffffd9;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: #243b53;
+  border-radius: 3px;
+}
+
+/* ===== LARGE MONTHLY CALENDAR ===== */
+
+.calendar-page {
+  padding: 8mm;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Month heading */
+
+.month-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  border-bottom: 3px solid var(--toolbar);
+  padding-bottom: 4mm;
+  margin-bottom: 5mm;
+  flex-shrink: 0;
+}
+
+.month-title h2 {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 0;
+  color: var(--toolbar);
+}
+
+.month-title .year {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+/* Calendar table */
+
+.calendar {
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.calendar th {
+  height: 13mm;
+  text-transform: uppercase;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  color: white;
+  background: var(--toolbar2);
+  border: 1px solid white;
+}
+
+.calendar th:first-child,
+.calendar th:last-child {
+  background: var(--weekend);
+}
+
+.calendar tbody {
+  height: 100%;
+}
+
+.calendar tbody tr {
+  height: 16.6667%;
+}
+
+.calendar td {
+  height: auto;
+  vertical-align: top;
+  border: 1px solid var(--line);
+  padding: 3mm;
+  position: relative;
+}
+
+.calendar td.weekend {
+  background: color-mix(in srgb,var(--paper) 92%,var(--screen));
+}
+
+.calendar td.empty {
+  background: color-mix(in srgb,var(--paper) 84%,var(--screen));
+}
+
+/* BIG DATE NUMBERS */
+
+.daynum {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 2mm;
+}
+
+.weekend .daynum {
+  color: var(--weekend);
+}
+
+/* Events */
+
+.markers {
+  margin-top: 2mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+}
+
+.marker {
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 600;
+  border-left: 3px solid;
+  padding-left: 3px;
+  overflow-wrap: anywhere;
+}
+
+.fed {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.arm {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.rdo {
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: bold;
+}
+
+.pay {
+  border-color: var(--purple);
+  color: var(--purple);
+  font-weight: bold;
+}
+
+.intl {
+  border-color: var(--intl);
+  color: var(--intl);
+}
+
+.birthday {
+  border-color: var(--birthday);
+  color: var(--birthday);
+  font-weight: bold;
+}
+
+.custom {
+  border-color: var(--custom);
+  color: var(--custom);
+}
+
+/* Hide footer */
+
+.month-footer,
+.legend,
+.note {
+  display: none !important;
+}
+
+.print-only {
+  display: none;
+}
+
+.print-side {
+  width: var(--a4w);
+  height: var(--a4h);
+  position: relative;
+  overflow: hidden;
+  background: white;
+}
+
+.print-back .rotate-back {
+  width: var(--a4w);
+  height: var(--a4h);
+  transform-origin: center center;
+}
+
+.warning {
+  background: #fff7df;
+  color: #634b00;
+  border: 1px solid #e0b84b;
+  padding: 8px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+/* Screen responsiveness */
+
+@media(max-width:1100px) {
+  #screen-book {
+    width: var(--a4w);
+  }
+
+  .screen-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .screen-label {
+    grid-column: auto;
+  }
+
+  .page {
+    max-width: calc(100vw - 30px);
+    height: auto;
+    aspect-ratio: 297/210;
+  }
+}
+
+/* ===== A4 LANDSCAPE PRINT SETTINGS ===== */
+
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+
+  html,
+  body {
     margin: 0 !important;
     padding: 0 !important;
-    width: 100%;
-    background: #fff !important;
+    width: 297mm !important;
+    height: auto !important;
+    background: white !important;
+
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* Hide all controls and instructions */
+  /* Hide interface and instructions */
+
   #toolbar,
   #screen-book,
   .screen-label,
@@ -39,24 +444,26 @@
     display: none !important;
   }
 
-  /* Print only the actual calendar pages */
+  /* Only print calendar and photo pages */
+
   #print-book,
   .print-only {
     display: block !important;
+    width: 297mm !important;
     margin: 0 !important;
     padding: 0 !important;
-    width: 100% !important;
   }
 
   .print-side {
-    width: var(--a4w) !important;
-    height: var(--a4h) !important;
+    width: 297mm !important;
+    height: 210mm !important;
     margin: 0 !important;
     padding: 0 !important;
     border: none !important;
     box-shadow: none !important;
     overflow: hidden !important;
     position: relative;
+
     break-after: page;
     page-break-after: always;
   }
@@ -66,7 +473,8 @@
     page-break-after: auto;
   }
 
-  /* Photo pages: image only */
+  /* Photo pages */
+
   .photo-page,
   .photo-drop {
     width: 100% !important;
@@ -91,148 +499,82 @@
     display: none !important;
   }
 
-  /* Calendar pages: keep dates and events, remove extra writing */
+  /* Calendar fills entire A4 landscape sheet */
+
   .calendar-page {
     width: 297mm !important;
     height: 210mm !important;
+    max-width: none !important;
     margin: 0 !important;
+    padding: 8mm !important;
     box-shadow: none !important;
     overflow: hidden !important;
+
+    display: flex !important;
+    flex-direction: column !important;
   }
+
+  .month-title {
+    margin-bottom: 5mm !important;
+    padding-bottom: 4mm !important;
+  }
+
+  .month-title h2 {
+    font-size: 42px !important;
+  }
+
+  .month-title .year {
+    font-size: 26px !important;
+  }
+
+  .calendar {
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 1 auto !important;
+  }
+
+  .calendar th {
+    height: 13mm !important;
+    font-size: 19px !important;
+  }
+
+  .calendar tbody tr {
+    height: 16.6667% !important;
+  }
+
+  .calendar td {
+    height: auto !important;
+    padding: 3mm !important;
+  }
+
+  .daynum {
+    font-size: 34px !important;
+    font-weight: 800 !important;
+  }
+
+  .marker {
+    font-size: 12px !important;
+  }
+
+  /* Absolutely remove footer and legend */
 
   .month-footer,
   .legend,
-  .note,
-  .screen-label {
+  .note {
     display: none !important;
   }
 
-  /* Preserve duplex photo rotation */
+  /* Keep back photo rotation */
+
   .print-back .rotate-back {
-    width: var(--a4w) !important;
-    height: var(--a4h) !important;
-    transform-origin: center center;
+    width: 297mm !important;
+    height: 210mm !important;
+    transform-origin: center center !important;
   }
 
   .print-cover-blank {
-    background: #fff !important;
+    background: white !important;
   }
-}
-  
-/* ===== LARGE A4 MONTHLY CALENDAR ===== */
-
-.calendar-page {
-    box-sizing: border-box;
-    width: 100%;
-    height: 100%;
-    padding: 8mm !important;
-
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-/* Month and year */
-.month-title {
-    flex: 0 0 auto;
-    margin-bottom: 5mm !important;
-    padding-bottom: 4mm !important;
-}
-
-.month-title h2 {
-    font-size: 38px !important;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.month-title .year {
-    font-size: 23px !important;
-}
-
-/* Calendar grid fills remaining page height */
-.calendar {
-    width: 100%;
-    height: 100%;
-    flex: 1 1 auto;
-    min-height: 0;
-    table-layout: fixed;
-    border-collapse: collapse;
-}
-
-/* Weekday headings */
-.calendar th {
-    height: 12mm !important;
-    font-size: 15px !important;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-}
-
-/* Six full rows of calendar dates */
-.calendar tbody {
-    height: 100%;
-}
-
-.calendar tbody tr {
-    height: 16.6667%;
-}
-
-/* Large date boxes */
-.calendar td {
-    height: auto !important;
-    padding: 3mm !important;
-    vertical-align: top;
-}
-
-/* Bigger date numbers */
-.daynum {
-    font-size: 26px !important;
-    font-weight: 800;
-    line-height: 1.2;
-    margin-bottom: 2mm;
-}
-
-/* Bigger holiday and event names */
-.markers {
-    margin-top: 2mm !important;
-    gap: 1.5mm !important;
-}
-
-.marker {
-    font-size: 10px !important;
-    line-height: 1.25 !important;
-    font-weight: 600;
-    padding-left: 3px !important;
-}
-
-/* Remove footer and extra writing */
-.month-footer {
-    display: none !important;
-}
-
-/* Keep calendar within A4 when printing */
-@media print {
-    .calendar-page {
-        width: 210mm !important;
-        height: 297mm !important;
-        padding: 8mm !important;
-        margin: 0 !important;
-        box-sizing: border-box !important;
-        display: flex !important;
-        flex-direction: column !important;
-    }
-
-    .calendar {
-        flex: 1 1 auto !important;
-        height: 100% !important;
-    }
-
-    .calendar tbody tr {
-        height: 16.6667% !important;
-    }
-
-    .calendar td {
-        height: auto !important;
-    }
 }
 
 </style>
